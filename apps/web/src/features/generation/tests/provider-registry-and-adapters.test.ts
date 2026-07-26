@@ -41,6 +41,12 @@ describe('chat completion provider registry', () => {
     });
     expect(descriptors.find((entry) => entry.source === 'custom')?.keyOptional).toBe(true);
   });
+
+  it('marks DeepSeek as supporting reverse proxy to match the legacy frontend allowlist', () => {
+    const descriptors = listProviderDescriptors();
+    const deepseek = descriptors.find((entry) => entry.source === 'deepseek');
+    expect(deepseek?.supportsReverseProxy).toBe(true);
+  });
 });
 
 describe('GenerationService provider adapters', () => {
